@@ -26,6 +26,8 @@ SRC_URI = "\
     https://registry.npmjs.org/@xterm/xterm/-/xterm-${XTERM_VERSION}.tgz;subdir=xterm;name=xterm \
     https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-${XTERM_FIT_VERSION}.tgz;subdir=xterm-fit;name=fit \
     https://registry.npmjs.org/coi-serviceworker/-/coi-serviceworker-${COI_VERSION}.tgz;subdir=coi;name=coi \
+    file://trit.mjs \
+    file://desktop.mjs \
     file://index.html \
 "
 SRC_URI[unkernel.sha256sum] = "0b150f2c66cba963174b7a90ff82a08b4a1e536b022313e19a893f5f78a24926"
@@ -48,7 +50,7 @@ do_deploy[depends] += "${@'${UNKERNEL_WEB_KERNEL}:do_deploy' if d.getVar('UNKERN
 # ?wisp= overrides it), e.g. your Cloudflare Worker (scripts/wisp-worker.js):
 #   UNKERNEL_WEB_WISP = "wss://<worker>.<account>.workers.dev/"
 # Empty: no network unless the field is filled in.
-UNKERNEL_WEB_WISP ?= "wss://wisp.pi0.io:6680/"
+UNKERNEL_WEB_WISP ?= ""
 
 do_configure[noexec] = "1"
 do_compile[noexec] = "1"
@@ -60,6 +62,7 @@ do_deploy() {
 	install -m 0644 ${S}/xterm/package/lib/xterm.js ${S}/xterm/package/css/xterm.css \
 		${S}/xterm-fit/package/lib/addon-fit.js $d/xterm/
 	install -m 0644 ${S}/coi/package/coi-serviceworker.min.js $d/
+	install -m 0644 ${S}/trit.mjs ${S}/desktop.mjs $d/
 	sed 's|@UNKERNEL_WEB_WISP@|${UNKERNEL_WEB_WISP}|' ${S}/index.html > $d/index.html
 	if [ -n "${UNKERNEL_WEB_KERNEL}" ]; then
 		install -m 0644 ${DEPLOY_DIR_IMAGE}/unkernel-kernel/unkernel.wasm $d/unkernel/unkernel.wasm

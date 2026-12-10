@@ -1,0 +1,41 @@
+{
+  "schema": "vios.compat/1",
+  "trit": {
+    "abi": "vios.trit/1",
+    "values": [
+      -1,
+      0,
+      1
+    ],
+    "base27": {
+      "alphabet": "abcdefghijklmnopqrstuvwxyz ",
+      "order": [
+        9,
+        3,
+        1
+      ],
+      "offset": 13
+    },
+    "pack5": {
+      "radix": 3,
+      "digitOffset": 1,
+      "order": "most-significant first",
+      "padding": 0,
+      "maxByte": 242,
+      "requiresLength": true
+    },
+    "dot": "int8 activations, ternary weights"
+  },
+  "trinet": {
+    "repo": "https://github.com/xulytiengviet/TriNet",
+    "commit": "32163f19a5e5bd0cec27f4db77d1449fd1a2a7fb",
+    "schema": "trinet.ir/1",
+    "status": "mapping-compatible; full integration untested"
+  },
+  "bitnet": {
+    "repo": "https://github.com/microsoft/BitNet",
+    "commit": "0b341e582afbf9e1011f24744b554c96a3477eb5",
+    "format": "GGUF/I2_S/TL1/TL2",
+    "status": "backend integration pending; pack5 is not GGUF"
+  }
+}
