@@ -37,5 +37,12 @@
     "commit": "0b341e582afbf9e1011f24744b554c96a3477eb5",
     "format": "GGUF/I2_S/TL1/TL2",
     "status": "backend integration pending; pack5 is not GGUF"
+  },
+  "referenceHardware": "orangepi-zero3-4gb",
+  "native": {
+    "isa": "ARMv8-A baseline",
+    "dotprod": "not assumed",
+    "physicalTernary": false,
+    "hostShellFromWeb": false
   }
 }
