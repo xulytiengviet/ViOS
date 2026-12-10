@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>meta-unkernel: core-image-minimal in your browser</title>
+<title>ViOS — Vietnamese Native AI Operating System</title>
 <!-- Reloads the page once under a service worker that adds COOP/COEP, so
      SharedArrayBuffer (more than one CPU) works on any static server. -->
 <script src="coi-serviceworker.min.js"></script>
@@ -23,36 +23,45 @@
   #screen { display: block; margin: 0 auto 8px; max-width: calc(100% - 16px); max-height: 70vh; image-rendering: pixelated; outline: 1px solid #334; cursor: none; }
   #screen:focus { outline-color: #7fb8ff; }
   #screen[hidden] { display: none; }
+
+:root{color-scheme:dark;--bg:#090e13;--panel:#131e26;--line:#30404b;--green:#6ee7a0}
+*{box-sizing:border-box}html,body{background:var(--bg);color:#e0e8ea;font:14px system-ui,sans-serif}body{min-height:100vh;height:auto}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:18px 24px}header a{color:var(--green)}.brand{font:700 34px monospace;color:var(--green)}.sub{color:#9eafb9;font-size:12px}#status,#netStatus{font-size:12px;color:#b8e9cf}main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;padding:14px;flex:1}aside,.workspace{border:1px solid var(--line);border-radius:12px;background:#101820;min-width:0}aside{padding:14px}.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.apps button{min-height:62px;text-align:left}.apps small{display:block;color:#a3b2bd}.workspace{display:flex;flex-direction:column;min-height:65vh}button,select,input{font:inherit;color:inherit;background:#172630;border:1px solid #40535f;border-radius:6px;padding:7px}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){border-color:var(--green)}button[type=submit]{background:#164a33;border-color:#6ee7a0}#opts{padding:12px;gap:10px;border-bottom:1px solid var(--line);font-size:13px}#term{min-height:360px;height:48vh;flex:none;padding:8px;background:#090e13}#screen{max-height:48vh}#panel{padding:12px;border-top:1px solid var(--line)}#panel[hidden]{display:none}.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px}#labout{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green)}footer{padding:12px 24px;color:#a3b2bd;border-top:1px solid var(--line)}a{color:var(--green)}.badge{border:1px solid var(--line);padding:4px 8px;border-radius:5px;font-size:12px}.notice{font-size:12px;color:#b6c4cd;line-height:1.5}#tritid{width:80px}#opts input[name=wisp]{width:18em} @media(max-width:760px){main{grid-template-columns:1fr}.apps{grid-template-columns:repeat(3,1fr)}#term{height:55vh}header{padding:12px}#opts input[name=wisp]{width:12em}}
 </style>
 </head>
 <body>
-<header>
-  <b>core-image-minimal</b>, built by <a href="https://github.com/thomas-roos/meta-unkernel">meta-unkernel</a>
-  with <code>MACHINE = "unkernel"</code>, booting on <a href="https://unkernel.dev">unkernel</a>
-  (Linux compiled to WebAssembly). Everything runs in this tab. <span id="status"></span> <span id="netStatus"></span>
-</header>
+<header><div class="brand">ViOS_</div><div><strong>Vietnamese Native AI Operating System</strong><div class="sub">v0.1 · Linux / WebAssembly · CVNSS4.0 / Base27 / Trit</div></div><span class="badge">Linux ARM64</span><span class="badge">Giai đoạn 1</span><b id="imageName"></b><span id="status" role="status">Chưa khởi động</span><span id="netStatus"></span></header>
+<main><aside><h3>Ứng dụng</h3><div class="apps">
+<button data-view="terminal">▣ Terminal<small>Linux thật</small></button>
+<button data-view="files">▤ Tập tin<small>Shell / 9p</small></button>
+<button data-view="system">◉ Hệ thống<small>CPU · RAM</small></button>
+<button data-view="trit">± Trit Lab<small>Tính toán thật</small></button>
+<button data-view="settings">⚙ Cài đặt<small>Boot / disk</small></button>
+<button data-view="ai">◇ TriNet / BitNet<small>Hợp đồng tích hợp</small></button>
+<button disabled>AI Chat<small>Giai đoạn sau</small></button><button disabled>Soạn thảo<small>Giai đoạn sau</small></button><button disabled>Vcorplus<small>Giai đoạn sau</small></button><button disabled>PDF<small>Giai đoạn sau</small></button><button disabled>Giọng nói<small>Giai đoạn sau</small></button><button disabled>AI Agent<small>Giai đoạn sau</small></button>
+</div><p class="notice">Linux chạy trong sandbox Chrome, không phải Windows. Image upstream là bản thử nghiệm; không dùng cho dữ liệu nhạy cảm. Chỉ chia sẻ thư mục khi cần.</p><a href="https://github.com/xulytiengviet/ViOS">Mã nguồn ViOS</a> · <a href="https://github.com/thomas-roos/meta-unkernel">Upstream</a></aside><section class="workspace">
 <form id="opts">
   <label>CPUs <input type="number" name="cpus" min="1" max="16"></label>
-  <label><input type="checkbox" name="persist" checked> Keep changes in this browser</label>
-  <label><input type="checkbox" name="reset"> Start from an empty disk</label>
+  <label><input type="checkbox" name="persist" checked> Lưu dữ liệu</label>
+  <label><input type="checkbox" name="reset"> Xóa disk khi boot</label>
   <label>Display <select name="display">
     <option value="1280x720">1280x720</option><option value="640x480">640x480</option>
     <option value="window">window size</option><option value="0">none</option>
   </select></label>
   <label><input type="checkbox" name="gpu" checked> GL (virtio-gpu on WebGL2)</label>
   <span id="share">
-    <button type="button" id="pick">Share a folder...</button> <span id="picked"></span>
+    <button type="button" id="pick">Chọn thư mục Windows…</button> <span id="picked"></span>
     at <input type="text" name="mnt" value="/mnt/host">
-    <label><input type="checkbox" name="ro"> read-only</label>
+    <label><input type="checkbox" name="ro" checked> Chỉ đọc</label>
   </span>
   <label title="A Wisp server for the guest's TCP (see the README: scripts/wisp-server.py, scripts/wisp-worker.js); empty: no network">Network
     <input type="text" name="wisp" size="26" placeholder="none"></label>
-  <button type="submit"><b>Boot</b></button>
-  <button type="button" id="rebootBtn" disabled title="Boot again with these options, keeping the disk">Reboot</button>
-  <button type="button" id="resetBtn" title="Boot from an empty disk: the changes kept in this browser are lost">Reset</button>
+  <button type="submit"><b>▶ Boot Linux</b></button>
+  <button type="button" id="rebootBtn" disabled title="Boot again with these options, keeping the disk">Khởi động lại</button>
+  <button type="button" id="resetBtn" title="Boot from an empty disk: the changes kept in this browser are lost">Xóa disk</button>
 </form>
 <canvas id="screen" tabindex="0" hidden></canvas>
-<div id="term"></div>
+<div class="quick" id="quick"><button data-cmd="uname -a" disabled>uname</button><button data-cmd="pwd; ls -la" disabled>Tập tin</button><button data-cmd="free -m; df -h" disabled>RAM / disk</button><button data-cmd="cat /proc/cpuinfo" disabled>CPU</button><button data-cmd="ps" disabled>Tiến trình</button><button data-cmd="ls -la /mnt/host" disabled>Thư mục Windows</button></div><div id="term" aria-label="Linux terminal"></div><div id="panel" hidden></div></section></main><footer>© 2026 Long Ngo · MIT (phần ViOS) · Linux GPL và giấy phép upstream được giữ nguyên · <span id="profile">Runtime upstream</span></footer>
+<script type="module" src="./desktop.mjs"></script>
 <script type="module">
 import { BTN_LEFT, createKernel, domButtonToLinux, domCodeToLinux, resetDataDisk } from "./unkernel/web.mjs";
 const { Terminal } = window, { FitAddon } = window.FitAddon;
@@ -66,7 +75,8 @@ const image = params.get("image") || published || "core-image-minimal-unkernel.r
 const status = document.getElementById("status"), form = document.getElementById("opts");
 // The header and title name the image (core-image-minimal, unkernel-image-demo, ...).
 document.querySelector("header b").textContent = image.split("/").pop().replace(/-unkernel\.rootfs.*$/, "");
-document.title = `meta-unkernel: ${document.querySelector("header b").textContent} in your browser`;
+document.title = "ViOS — Linux trong Chrome";
+ document.getElementById("profile").textContent = published.startsWith("vios-image-") ? "Image ViOS Yocto" : "Image Linux upstream / thử nghiệm";
 
 // Options, preset from the URL: ?cpus=N, ?persist=0, ?reset=1, ?display=WxH|window|0, ?gpu=0,
 // ?wisp=<url> (?net=0: none);
@@ -75,19 +85,19 @@ document.title = `meta-unkernel: ${document.querySelector("header b").textConten
 // cross-origin isolated, else one. More than one runs the kernel in a worker
 // (a CPU waiting for another may not block the page).
 form.cpus.value = Number(params.get("cpus")) ||
-  (self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 1, 16) : 1);
+  (self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 1, 2) : 1);
 form.persist.checked = params.get("persist") !== "0";
-form.reset.checked = params.get("reset") === "1";
+form.reset.checked = false;
 if (params.has("display")) form.display.value = params.get("display");
 form.gpu.checked = params.get("gpu") !== "0";
 // The default server is the build's UNKERNEL_WEB_WISP.
-form.wisp.value = params.get("net") === "0" ? "" : params.get("wisp") ?? "";
+form.wisp.value = "";
 
 // A host folder (Chromium's File System Access API), served to the guest over 9p.
-let folder = null;
+let folder = null, folderReadOnly = true;
 if (!window.showDirectoryPicker) document.getElementById("share").hidden = true;
 document.getElementById("pick").onclick = async () => {
-  folder = await showDirectoryPicker({ mode: form.ro.checked ? "read" : "readwrite" }).catch(() => folder);
+  try { const ro = form.ro.checked; folder = await showDirectoryPicker({ mode: ro ? "read" : "readwrite" }); folderReadOnly = ro; } catch { return; }
   document.getElementById("picked").textContent = folder ? folder.name : "";
 };
 
@@ -99,18 +109,19 @@ const again = (reset) => {
   q.set("cpus", form.cpus.value); q.set("persist", form.persist.checked ? "1" : "0");
   q.set("display", form.display.value); q.set("gpu", form.gpu.checked ? "1" : "0");
   q.set("wisp", form.wisp.value.trim()); q.delete("net");
-  q.set("reset", reset ? "1" : "0"); q.set("boot", "1");
+  q.delete("reset"); q.set("boot", "1"); if (reset) sessionStorage.setItem("vios-reset", "1");
   location.search = q;
 };
 form.onsubmit = (e) => {
   e.preventDefault();
+  if (form.reset.checked && !confirm("Xóa dữ liệu Linux đã lưu cho image này?")) return;
   form.querySelector("button[type=submit]").disabled = true;
   document.getElementById("rebootBtn").disabled = false;
-  boot();
+  boot().catch(error => { status.textContent = "Boot lỗi: " + error.message; document.querySelectorAll("[data-cmd]").forEach(b => b.disabled = true); });
 };
 document.getElementById("rebootBtn").onclick = () => again(false);
-document.getElementById("resetBtn").onclick = () => again(true);
-if (params.get("boot") === "1") form.requestSubmit();
+document.getElementById("resetBtn").onclick = () => { if (confirm("Xóa disk Linux của image này?")) again(true); };
+if (params.get("boot") === "1") { if (sessionStorage.getItem("vios-reset") === "1") { sessionStorage.removeItem("vios-reset"); form.reset.checked = true; } form.requestSubmit(); }
 
 // errno for the File System Access API's DOMExceptions (others: EIO).
 const ERRNO = { NotFoundError: "ENOENT", TypeMismatchError: "ENOTDIR", InvalidModificationError: "ENOTEMPTY",
@@ -183,15 +194,15 @@ function dirFs(root, readOnly) {
 }
 
 async function boot() {
-  const cpus = Math.max(1, Math.min(16, Number(form.cpus.value) || 1));
-  const term = new Terminal({ convertEol: false, fontSize: 14, theme: { background: "#0b1020" } });
+  const cpus = self.crossOriginIsolated ? Math.max(1, Math.min(16, Math.floor(Number(form.cpus.value) || 1))) : 1;
+  const term = new Terminal({ convertEol: false, fontSize: 14, theme: { background: "#090e13", foreground: "#b9f6ca" } });
   const fit = new FitAddon();
   term.loadAddon(fit);
   term.open(document.getElementById("term"));
   fit.fit();
   status.textContent = "Loading the kernel...";
   const t0 = performance.now(), dec = new TextDecoder();
-  let prompt = false;
+  let prompt = false, tail = "";
   // Network via the Network field's Wisp server, as a spec (worker mode takes
   // no backend objects); guest addresses are the 198.18.0.0/15 placeholders
   // wisp maps. A server that refuses this page's origin fails silently in the
@@ -217,22 +228,22 @@ async function boot() {
   // on a memory copy.
   const url = new URL(image, location.href).href;
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(location.pathname + url)));
-  const name = "meta-unkernel-" + [...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const name = "vios-" + [...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("");
   const persist = form.persist.checked &&
     await new Promise((owned) => navigator.locks.request(name, { ifAvailable: true },
       (lock) => { owned(!!lock); return lock && new Promise(() => {}); }));
   if (persist) {
-    const last = localStorage.getItem("meta-unkernel-disk");
+    // Do not delete disks belonging to other image versions.
     // The SDK keeps a disk in the database "kwdisk:<name>-v1" (dataDiskStore()).
-    if (last && last !== name) indexedDB.deleteDatabase(`kwdisk:${last}-v1`);
-    localStorage.setItem("meta-unkernel-disk", name);
+
+
     if (form.reset.checked) await resetDataDisk({ name });
     form.reset.checked = false;  // Reboot keeps the disk
     // Without it the browser may drop the disk when storage runs low.
     await navigator.storage?.persist?.();
   }
   const data = { kind: "data", template: "bundled", name, ...(persist ? {} : { mode: "snapshot" }) };
-  const mounts = folder ? { [form.mnt.value || "/mnt/host"]: { fs: dirFs(folder, form.ro.checked), readOnly: form.ro.checked } } : undefined;
+  const mounts = folder ? { [form.mnt.value || "/mnt/host"]: { fs: dirFs(folder, folderReadOnly || form.ro.checked), readOnly: folderReadOnly || form.ro.checked } } : undefined;
   // The display (/dev/fb0) and its keyboard and pointer: a canvas above the
   // terminal while a program has it open (try: glimmer, in unkernel-image-demo).
   const screen = document.getElementById("screen"), ctx = screen.getContext("2d");
@@ -261,18 +272,20 @@ async function boot() {
     consoleSize: { cols: term.cols, rows: term.rows },
     onOutput: (bytes) => {
       term.write(bytes);
-      if (!prompt && dec.decode(bytes).includes("$ ")) {
+      tail = (tail + dec.decode(bytes, {stream:true})).slice(-256);
+      if (!prompt && /(?:^|[\\r\\n])[^\\r\\n]*[$#] $/.test(tail)) {
         prompt = true;
         status.textContent = `Booted to a shell in ${((performance.now() - t0) / 1000).toFixed(1)} s.`;
         // Show where the user space comes from: Yocto (the kernel is unkernel's).
-        vm?.write("cat /etc/os-release /usr/lib/kw-image\n");
+        document.querySelectorAll("[data-cmd]").forEach(b => b.disabled = false);
       }
     },
   });
-  status.textContent = `Booting on ${cpus} CPU${cpus > 1 ? "s" : ""}` +
+  if (!prompt) status.textContent = `Booting on ${cpus} CPU${cpus > 1 ? "s" : ""}` +
     (persist ? ", changes kept in this browser" : ", changes in memory only") +
     (folder ? `, ${folder.name} at ${form.mnt.value}` : "") + "...";
   term.onData((d) => vm.write(d));
+  window.addEventListener("vios-command", e => { if (prompt && typeof e.detail === "string") { vm.write(e.detail + "\\n"); term.focus(); } });
   const draw = () => {
     // A GL client's scanout (virtio-gpu) comes from the renderer's texture and
     // shows the canvas at its size; else /dev/fb0's pixels.
@@ -299,7 +312,7 @@ async function boot() {
   screen.onpointerdown = button(true);
   screen.onpointerup = button(false);
   addEventListener("resize", () => { fit.fit(); vm.resize(term.cols, term.rows); });
-  vm.exited.then(({ kind }) => { status.textContent = `The machine stopped (${kind}). Reload to boot again.`; });
+  vm.exited.then(({ kind }) => { prompt = false; document.querySelectorAll("[data-cmd]").forEach(b => b.disabled = true); status.textContent = `Linux đã dừng (${kind}). Khởi động lại để tiếp tục.`; });
   term.focus();
 }
 </script>
