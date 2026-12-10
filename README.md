@@ -64,3 +64,6 @@ bash scripts/install-vios.sh
 ```
 
 Separate user service, loopback only; read the token privately from ~/.config/vistream/token and enter it in local Studio. No token in URL or sent to DeepSeek. No shell bridge or new guest dependencies. REST/MCP use v1; Trit ABI and CVNSS4.0 unchanged. Physical ARM64 validation pending. [Integration guide](https://github.com/xulytiengviet/stream/blob/main/docs/VIOS.md).
+
+## vim adaptive VIMWEB2
+Shared Demand core pinned at 97b92be76d901b6af797ba19b8bed44d856f7879; compatible with old .vimw. FAST/ BALANCED/ DEEP, B27F records (not B27N), CVNSS lossless inverse check, exact ViOS trit ABI pack5, compressed manifest and explicit actual savings. No reduction guarantee. .vimw remains integrity-only; native PQC bridge in Demand. [VIMWEB2 format](https://github.com/xulytiengviet/Demand/blob/97b92be76d901b6af797ba19b8bed44d856f7879/docs/VIMWEB2.md). No data sent to AI. Converter stays Apache-2.0; see CVNSS-LICENSE.

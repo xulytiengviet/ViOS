@@ -46,18 +46,26 @@
     "hostShellFromWeb": false
   },
   "memory": {
-    "abi": "vim.web/1",
-    "format": "VIMWEB1",
+    "abi": "vim.web/2",
+    "format": "VIMWEB2",
     "extension": ".vimw",
     "security": "integrity-only",
     "upstream": "https://github.com/xulytiengviet/Demand",
-    "commit": "02766075d84255c3345d45ddae9d7beb033fd51e",
+    "commit": "97b92be76d901b6af797ba19b8bed44d856f7879",
     "blobs": {
-      "vim-web.mjs": "98d6bdb15d8a4df4ffb58ca9bb0d2540cef5a639",
-      "vim-ui.mjs": "1bec72af774ce4f15b74ca8b24bf0d6b53ad18b2"
+      "vim-web.mjs": "a6267a66b1e37445660b7250dd666f2ddc9957ae",
+      "vim-ui.mjs": "a64d4d7b639f3fa1ed4e1b5f23e5babbf7326356",
+      "vim-codec.mjs": "4bc18e134de7af257242b234a647ad33e9870db2",
+      "cvnss-core.mjs": "1d9d336bf19d8aa59807761cf02f99f35718748e",
+      "trit.mjs": "df23fe123a6e63a1b15d3704f0f6f4bc6903343f",
+      "CVNSS-LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
     },
     "nativeSecureFormat": "VIM1 (.vim), local Python bridge only",
-    "tritABIIndependent": true
+    "tritABIIndependent": true,
+    "legacyAbi": "vim.web/1",
+    "tritAbi": "vios.trit/1",
+    "b27Reference": "8965d7d287bcd1c4e1613bfc43576e53bed5bedc",
+    "cvnssSha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708"
   },
   "vistream": {
     "schema": "vios.stream/1",

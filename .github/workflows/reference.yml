@@ -17,6 +17,7 @@ jobs:
       - run: node tests/trit.test.mjs
       - run: node tests/apps.test.mjs
       - run: node tests/vim-web.test.mjs
+      - run: node tests/vim-codec.test.mjs
       - run: node --check recipes-devtools/unkernel-web/files/vim-ui.mjs
       - run: node --check recipes-devtools/unkernel-web/files/apps.mjs
       - run: |
