@@ -10,6 +10,11 @@ deploy=$1 img=${2:-unkernel-image-demo}-unkernel.rootfs.erofs
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp -r "$deploy/unkernel-web/." "$tmp/"
+# Keep published metadata and installation guide aligned with source.
+cp "$layer/README.md" "$layer/version.json" "$layer/compatibility.json" "$tmp/"
+mkdir -p "$tmp/hardware" "$tmp/docs"
+cp "$layer/hardware/orangepi-zero3-4gb.json" "$tmp/hardware/"
+cp "$layer/docs/MICRO.md" "$tmp/docs/"
 # Under a name with its content hash, which image.txt gives the page: the
 # page names its data disk after it and trusts its ranges by size alone.
 name=${img%.erofs}-$(sha256sum -b "$deploy/$img" | cut -c1-12).erofs
