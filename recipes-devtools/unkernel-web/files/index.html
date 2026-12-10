@@ -6,50 +6,33 @@
 <title>ViOS — Vietnamese Native AI Operating System</title>
 <!-- Reloads the page once under a service worker that adds COOP/COEP, so
      SharedArrayBuffer (more than one CPU) works on any static server. -->
-<script src="coi-serviceworker.min.js"></script>
-<link rel="stylesheet" href="xterm/xterm.css">
-<script src="xterm/xterm.js"></script>
-<script src="xterm/addon-fit.js"></script>
+<script>if(new URLSearchParams(location.search).get("profile")!=="micro"){const s=document.createElement("script");s.src="coi-serviceworker.min.js";document.head.append(s)}</script>
 <style>
-  html, body { margin: 0; height: 100%; background: #0b1020; color: #cfd6e6; font: 14px system-ui, sans-serif; }
-  body { display: flex; flex-direction: column; }
-  header { padding: 10px 16px; }
-  header a { color: #7fb8ff; }
-  #term { flex: 1; padding: 0 8px 8px; min-height: 0; }
-  #opts { padding: 0 16px 12px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
-  #opts input[type=number] { width: 4em; }
-  #opts input[type=text] { width: 9em; }
-  #opts button { font: inherit; }
-  #screen { display: block; margin: 0 auto 8px; max-width: calc(100% - 16px); max-height: 70vh; image-rendering: pixelated; outline: 1px solid #334; cursor: none; }
-  #screen:focus { outline-color: #7fb8ff; }
-  #screen[hidden] { display: none; }
-
-:root{color-scheme:dark;--bg:#090e13;--panel:#131e26;--line:#30404b;--green:#6ee7a0}
-*{box-sizing:border-box}html,body{background:var(--bg);color:#e0e8ea;font:14px system-ui,sans-serif}body{min-height:100vh;height:auto}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:18px 24px}header a{color:var(--green)}.brand{font:700 34px monospace;color:var(--green)}.sub{color:#9eafb9;font-size:12px}#status,#netStatus{font-size:12px;color:#b8e9cf}main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;padding:14px;flex:1}aside,.workspace{border:1px solid var(--line);border-radius:12px;background:#101820;min-width:0}aside{padding:14px}.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.apps button{min-height:62px;text-align:left}.apps small{display:block;color:#a3b2bd}.workspace{display:flex;flex-direction:column;min-height:65vh}button,select,input{font:inherit;color:inherit;background:#172630;border:1px solid #40535f;border-radius:6px;padding:7px}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){border-color:var(--green)}button[type=submit]{background:#164a33;border-color:#6ee7a0}#opts{padding:12px;gap:10px;border-bottom:1px solid var(--line);font-size:13px}#term{min-height:360px;height:48vh;flex:none;padding:8px;background:#090e13}#screen{max-height:48vh}#panel{padding:12px;border-top:1px solid var(--line)}#panel[hidden]{display:none}.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px}#labout{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green)}footer{padding:12px 24px;color:#a3b2bd;border-top:1px solid var(--line)}a{color:var(--green)}.badge{border:1px solid var(--line);padding:4px 8px;border-radius:5px;font-size:12px}.notice{font-size:12px;color:#b6c4cd;line-height:1.5}#tritid{width:80px}#opts input[name=wisp]{width:18em} @media(max-width:760px){main{grid-template-columns:1fr}.apps{grid-template-columns:repeat(3,1fr)}#term{height:55vh}header{padding:12px}#opts input[name=wisp]{width:12em}}
-#application[hidden],#linux-workspace[hidden]{display:none!important}#linux-workspace{min-width:0}.appbar{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 16px}.appbar strong{font-size:18px;color:var(--green);flex:1}#app-clock{font-size:12px;color:#9eafb9}#app-body{padding:16px;min-height:420px;min-width:0}#app-status{padding:8px 16px;color:#b8e9cf;overflow-wrap:anywhere}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.toolbar label{display:flex;align-items:center;gap:6px}textarea{font:inherit;color:inherit;background:#090e13;border:1px solid var(--line);border-radius:8px;padding:12px;width:100%;resize:vertical;line-height:1.6}.editor{min-height:45vh;font-family:monospace}.pdfview{width:100%;height:65vh;border:1px solid var(--line);background:#151c23}.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.note-card{padding:12px;border:1px solid #9b8451;background:#312a1b;border-radius:8px}.note-card textarea{background:#2c271d;min-height:130px}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-grid button{min-height:48px;padding:4px}.cal-grid button[aria-pressed=true]{border:2px solid var(--green)}.cal-grid .today{background:#164a33}.cal-grid small{display:block;color:#a3b2bd}.chatlog{max-height:52vh;overflow:auto;min-height:180px;padding:8px;border:1px solid var(--line);border-radius:8px}.chatmsg{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;margin:8px 0;background:#172630;border-radius:8px}.chatmsg[data-role=assistant]{background:#10271d}.config label{display:block;margin:14px 0}.config input,.config select{display:block;width:min(100%,480px);margin-top:6px}.apps button[aria-current=true]{border-color:var(--green);background:#17382a}#app-body input[type=file]{max-width:100%}#app-body a{overflow-wrap:anywhere}@media(max-width:600px){#app-clock{display:none}#app-body{padding:10px}.cal-grid button{font-size:12px;min-height:38px}}</style>
+:root{color-scheme:dark;--bg:#000;--panel:#000;--line:#3b3b3b;--green:#6aff8a;--yellow:#ffdf62;--blue:#79c9ff;--purple:#d4a0ff;--red:#ff7777}*{box-sizing:border-box}html,body{margin:0;background:#000;color:#f5f5f5;font:14px/1.55 ui-monospace,Consolas,"DejaVu Sans Mono",monospace}body{min-height:100vh;display:flex;flex-direction:column}header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.brand{font-size:26px;font-weight:700;color:var(--green)}.sub,.notice,small,footer{color:#bdbdbd;font-size:12px}a{color:var(--blue)}#status,#reference{color:var(--yellow)}#netStatus{color:var(--red)}main{display:grid;grid-template-columns:220px minmax(0,1fr);flex:1;min-width:0}aside{border-right:1px solid var(--line);padding:12px 16px}h3{font-size:14px;color:var(--yellow)}.apps{display:grid;gap:3px}.apps button{text-align:left;border-color:transparent;padding:5px 8px}.apps button[data-app="chat"],.apps button[data-view="ai"]{color:var(--purple)}.apps button[data-view="trit"]{color:var(--green)}.apps small{display:none}.apps button[aria-current=true]{color:var(--green);border-color:var(--green)}button,input,select,textarea{font:inherit;color:inherit;background:#000;border:1px solid var(--line);border-radius:0;padding:6px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:hover:not(:disabled),:focus-visible{outline:1px solid var(--green);outline-offset:2px}button[type=submit]{color:var(--green)}.workspace,#linux-workspace,#app-body{min-width:0}[hidden]{display:none!important}.appbar{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 16px}.appbar strong{color:var(--yellow);flex:1}#app-clock{font-size:12px;color:var(--blue)}#app-body,#panel,#micro-info{padding:12px 16px}#app-status{padding:6px 16px;color:var(--yellow);overflow-wrap:anywhere}.toolbar,.quick,#opts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0}.toolbar label{display:flex;align-items:center;gap:5px}#opts,.quick{padding:10px 16px;border-bottom:1px solid var(--line)}#opts input[type=number]{width:4em}#opts input[type=text]{width:10em}#opts input[name=wisp]{width:14em}#term{height:48vh;min-height:260px;padding:8px}#screen{display:block;max-width:100%;max-height:48vh;margin:auto;image-rendering:pixelated}#labout{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green)}textarea{width:100%;resize:vertical;line-height:1.55}.editor{min-height:45vh}.pdfview{width:100%;height:65vh;border:1px solid var(--line)}.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.note-card{border:1px solid var(--line);padding:8px;color:var(--yellow)}.note-card textarea{min-height:100px;color:#fff}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cal-grid button{min-height:40px;padding:3px}.cal-grid .today{color:var(--green)}.cal-grid button[aria-pressed=true]{border-color:var(--green)}.cal-grid small{display:block}.chatlog{max-height:48vh;min-height:140px;overflow:auto;border:1px solid var(--line);padding:8px}.chatmsg{white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;border-bottom:1px solid var(--line);color:var(--blue)}.chatmsg[data-role=assistant]{color:#fff}.config label{display:block;margin:10px 0}.config input,.config select{display:block;width:min(100%,480px)}#app-body input[type=file]{max-width:100%}#app-body a{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:8px 16px}#micro-info{color:var(--blue)}@media(max-width:760px){main{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}#app-clock{display:none}#app-body{padding:10px}}
+</style>
 </head>
 <body>
-<header><div class="brand">ViOS_</div><div><strong>Vietnamese Native AI Operating System</strong><div class="sub">v1.0 · Linux / WebAssembly · CVNSS4.0 / Base27 / Trit</div></div><span class="badge">Linux ARM64</span><span class="badge">AI Workspace</span><b id="imageName"></b><span id="status" role="status">Chưa khởi động</span><span id="netStatus"></span></header>
+<header><div class="brand">ViOS_</div><div><strong>Vietnamese Native AI Operating System</strong><div class="sub">v1.1 · CVNSS4.0 / Base27 / Trit</div></div><span id="reference">REF: Orange Pi Zero 3 / 4 GB</span><b id="imageName" hidden></b><span id="status" role="status">Workspace</span><span id="netStatus"></span></header>
 <main><aside><h3>Ứng dụng</h3><div class="apps">
-<button data-view="terminal">▣ Terminal<small>Linux thật</small></button>
+<button data-app="notepad">01 Notepad</button><button data-app="pdf">02 PDF</button><button data-app="calendar">03 Lịch</button><button data-app="notes">04 Ghi chú</button><button data-app="calculator">05 Máy tính</button><button data-app="chat">06 DeepSeek / AI</button><button data-view="terminal">07 Linux / Terminal</button>
 <button data-view="files">▤ Tập tin<small>Shell / 9p</small></button>
 <button data-view="system">◉ Hệ thống<small>CPU · RAM</small></button>
 <button data-view="trit">± Trit Lab<small>Tính toán thật</small></button>
 <button data-view="settings">⚙ Linux<small>Boot / disk</small></button>
 <button data-view="ai">◇ TriNet / BitNet<small>Hợp đồng tích hợp</small></button>
-<button data-app="chat">✦ DeepSeek<small>AI Chat / Harness</small></button><button data-app="notepad">▤ Notepad<small>Soạn thảo UTF-8</small></button><button data-app="pdf">▧ PDF<small>Đọc tài liệu</small></button><button data-app="calendar">▦ Lịch<small>Lịch cá nhân</small></button><button data-app="notes">▣ Sticky Notes<small>Ghi chú</small></button><button data-app="config">⚙ Cài đặt AI<small>API / quyền hạn</small></button>
-</div><p class="notice">Linux chạy trong sandbox Chrome, không phải Windows. Image upstream là bản thử nghiệm; không dùng cho dữ liệu nhạy cảm. Chỉ chia sẻ thư mục khi cần.</p><a href="https://github.com/xulytiengviet/ViOS">Mã nguồn ViOS</a> · <a href="https://github.com/thomas-roos/meta-unkernel">Upstream</a></aside><section class="workspace"><div id="application" hidden><div class="appbar"><strong id="app-title"></strong><span id="app-clock"></span><button id="app-close" type="button">Về Linux</button></div><div id="app-body"></div><div id="app-status" role="status" aria-live="polite"></div></div><div id="linux-workspace">
+<button data-app="config">Cài đặt AI</button>
+</div><p class="notice">Micro: Linux ARM64 + Chromium. Guest Web thử nghiệm chỉ boot theo yêu cầu; không dùng dữ liệu nhạy cảm.</p><a href="https://github.com/xulytiengviet/ViOS">Mã nguồn ViOS</a> · <a href="https://github.com/thomas-roos/meta-unkernel">Upstream</a></aside><section class="workspace"><div id="application" hidden><div class="appbar"><strong id="app-title"></strong><span id="app-clock"></span><button id="app-close" type="button">Terminal</button></div><div id="app-body"></div><div id="app-status" role="status" aria-live="polite"></div></div><div id="linux-workspace" hidden><div id="micro-info" hidden>Micro: ứng dụng chạy cục bộ. Terminal host dùng ứng dụng Linux bên ngoài Web. <a href="https://xulytiengviet.github.io/ViOS/">Bản Web / guest trực tuyến</a>.</div>
 <form id="opts">
-  <label>CPUs <input type="number" name="cpus" min="1" max="16"></label>
+  <label>CPUs <input type="number" name="cpus" min="1" max="2"></label>
   <label><input type="checkbox" name="persist" checked> Lưu dữ liệu</label>
   <label><input type="checkbox" name="reset"> Xóa disk khi boot</label>
   <label>Display <select name="display">
-    <option value="1280x720">1280x720</option><option value="640x480">640x480</option>
-    <option value="window">window size</option><option value="0">none</option>
+    <option value="0">none</option><option value="1280x720">1280x720</option><option value="640x480">640x480</option>
+    <option value="window">window size</option>
   </select></label>
-  <label><input type="checkbox" name="gpu" checked> GL (virtio-gpu on WebGL2)</label>
+  <label><input type="checkbox" name="gpu"> GL (virtio-gpu on WebGL2)</label>
   <span id="share">
-    <button type="button" id="pick">Chọn thư mục Windows…</button> <span id="picked"></span>
+    <button type="button" id="pick">Chọn thư mục host…</button> <span id="picked"></span>
     at <input type="text" name="mnt" value="/mnt/host">
     <label><input type="checkbox" name="ro" checked> Chỉ đọc</label>
   </span>
@@ -60,24 +43,25 @@
   <button type="button" id="resetBtn" title="Boot from an empty disk: the changes kept in this browser are lost">Xóa disk</button>
 </form>
 <canvas id="screen" tabindex="0" hidden></canvas>
-<div class="quick" id="quick"><button data-cmd="uname -a" disabled>uname</button><button data-cmd="pwd; ls -la" disabled>Tập tin</button><button data-cmd="free -m; df -h" disabled>RAM / disk</button><button data-cmd="cat /proc/cpuinfo" disabled>CPU</button><button data-cmd="ps" disabled>Tiến trình</button><button data-cmd="ls -la /mnt/host" disabled>Thư mục Windows</button></div><div id="term" aria-label="Linux terminal"></div><div id="panel" hidden></div></div></section></main><footer>© 2026 Long Ngo · MIT (phần ViOS) · Linux GPL và giấy phép upstream được giữ nguyên · <span id="profile">Runtime upstream</span></footer>
+<div class="quick" id="quick"><button data-cmd="uname -a" disabled>uname</button><button data-cmd="pwd; ls -la" disabled>Tập tin</button><button data-cmd="free -m; df -h" disabled>RAM / disk</button><button data-cmd="cat /proc/cpuinfo" disabled>CPU</button><button data-cmd="ps" disabled>Tiến trình</button><button data-cmd="ls -la /mnt/host" disabled>Thư mục host</button></div><div id="term" aria-label="Linux terminal"></div><div id="panel" hidden></div></div></section></main><footer>© 2026 Long Ngo · MIT (phần ViOS) · Linux GPL và giấy phép upstream được giữ nguyên · <span id="profile">Runtime upstream</span></footer>
 <script type="module" src="./desktop.mjs"></script>
 <script type="module" src="./apps.mjs"></script>
 <script type="module">
-import { BTN_LEFT, createKernel, domButtonToLinux, domCodeToLinux, resetDataDisk } from "./unkernel/web.mjs";
-const { Terminal } = window, { FitAddon } = window.FitAddon;
+
 const params = new URLSearchParams(location.search);
+const micro = params.get("profile")==="micro";
 // The image: ?image=<url>; else the one image.txt names (scripts/publish-pages.sh
 // publishes it under a name with its content hash), read whole, so GitHub Pages'
 // edge nodes disagreeing on ETags does not matter; else the deploy directory's link.
-const published = params.get("image") ? "" : await fetch("image.txt", { cache: "no-cache" })
+const published = micro || params.get("image") ? "" : await fetch("image.txt", { cache: "no-cache" })
   .then((r) => r.ok ? r.text() : "", () => "").then((t) => t.trim());
 const image = params.get("image") || published || "core-image-minimal-unkernel.rootfs.erofs";
 const status = document.getElementById("status"), form = document.getElementById("opts");
 // The header and title name the image (core-image-minimal, unkernel-image-demo, ...).
 document.querySelector("header b").textContent = image.split("/").pop().replace(/-unkernel\.rootfs.*$/, "");
-document.title = "ViOS — Linux trong Chrome";
- document.getElementById("profile").textContent = image.split("/").pop().startsWith("vios-image-") ? "Image ViOS Yocto" : "Image Linux upstream / thử nghiệm";
+document.title = "ViOS Micro | Terminal Workspace";
+ document.getElementById("profile").textContent = micro ? "Micro / local workspace" : "Web / guest tùy chọn";
+if(micro){for(const id of ["opts","quick","term"])document.getElementById(id).hidden=true;document.getElementById("micro-info").hidden=false;status.textContent="Micro · local";}
 
 // Options, preset from the URL: ?cpus=N, ?persist=0, ?reset=1, ?display=WxH|window|0, ?gpu=0,
 // ?wisp=<url> (?net=0: none);
@@ -85,12 +69,11 @@ document.title = "ViOS — Linux trong Chrome";
 // CPUs: all host threads (the kernel's NR_CPUS caps at 16) when the page is
 // cross-origin isolated, else one. More than one runs the kernel in a worker
 // (a CPU waiting for another may not block the page).
-form.cpus.value = Number(params.get("cpus")) ||
-  (self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 1, 2) : 1);
+form.cpus.value = self.crossOriginIsolated ? Math.max(1,Math.min(2,Math.floor(Number(params.get("cpus"))||1))) : 1;
 form.persist.checked = params.get("persist") !== "0";
 form.elements.namedItem("reset").checked = false;
 if (params.has("display")) form.display.value = params.get("display");
-form.gpu.checked = params.get("gpu") !== "0";
+form.gpu.checked = params.get("gpu") === "1";
 // The default server is the build's UNKERNEL_WEB_WISP.
 form.wisp.value = "";
 
@@ -115,6 +98,7 @@ const again = (reset) => {
 };
 form.onsubmit = (e) => {
   e.preventDefault();
+  if(micro)return;
   if (form.elements.namedItem("reset").checked && !confirm("Xóa dữ liệu Linux đã lưu cho image này?")) return;
   form.querySelector("button[type=submit]").disabled = true;
   document.getElementById("rebootBtn").disabled = false;
@@ -122,7 +106,7 @@ form.onsubmit = (e) => {
 };
 document.getElementById("rebootBtn").onclick = () => again(false);
 document.getElementById("resetBtn").onclick = () => { if (confirm("Xóa disk Linux của image này?")) again(true); };
-if (params.get("boot") === "1") { if (sessionStorage.getItem("vios-reset") === "1") { sessionStorage.removeItem("vios-reset"); form.elements.namedItem("reset").checked = true; } form.requestSubmit(); }
+if (!micro && params.get("boot") === "1") { if (sessionStorage.getItem("vios-reset") === "1") { sessionStorage.removeItem("vios-reset"); form.elements.namedItem("reset").checked = true; } form.requestSubmit(); }
 
 // errno for the File System Access API's DOMExceptions (others: EIO).
 const ERRNO = { NotFoundError: "ENOENT", TypeMismatchError: "ENOTDIR", InvalidModificationError: "ENOTEMPTY",
@@ -195,8 +179,13 @@ function dirFs(root, readOnly) {
 }
 
 async function boot() {
-  const cpus = self.crossOriginIsolated ? Math.max(1, Math.min(16, Math.floor(Number(form.cpus.value) || 1))) : 1;
-  const term = new Terminal({ convertEol: false, fontSize: 14, theme: { background: "#090e13", foreground: "#b9f6ca" } });
+  const css=document.createElement("link");css.rel="stylesheet";css.href="xterm/xterm.css";document.head.append(css);
+  const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(Error("Không tải được "+src));document.head.append(s)});
+  await loadScript("xterm/xterm.js");await loadScript("xterm/addon-fit.js");
+  const {BTN_LEFT,createKernel,domButtonToLinux,domCodeToLinux,resetDataDisk}=await import("./unkernel/web.mjs");
+  const {Terminal}=window,{FitAddon}=window.FitAddon;
+  const cpus = self.crossOriginIsolated ? Math.max(1, Math.min(2, Math.floor(Number(form.cpus.value) || 1))) : 1;
+  const term = new Terminal({ convertEol: false, fontSize: 14, theme: { background: "#000", foreground: "#6aff8a" } });
   const fit = new FitAddon();
   term.loadAddon(fit);
   term.open(document.getElementById("term"));
@@ -288,7 +277,10 @@ async function boot() {
     (folder ? `, ${folder.name} at ${form.mnt.value}` : "") + "...";
   term.onData((d) => vm.write(d));
   window.addEventListener("vios-command", e => { if (prompt && typeof e.detail === "string") { vm.write(e.detail + "\n"); term.focus(); } });
+  let drawing=true;
   const draw = () => {
+    if(!drawing)return;
+    if(document.hidden || document.getElementById("linux-workspace").hidden){setTimeout(draw,250);return;}
     // A GL client's scanout (virtio-gpu) comes from the renderer's texture and
     // shows the canvas at its size; else /dev/fb0's pixels.
     const so = vm.gl?.gpu?.scanout;
@@ -300,7 +292,7 @@ async function boot() {
     if (f) ctx.putImageData(new ImageData(f.data, f.width, f.height), 0, 0);
     requestAnimationFrame(draw);
   };
-  draw();
+  if(form.display.value!=="0" || form.gpu.checked)draw();
   const key = (down) => (e) => {
     const code = domCodeToLinux(e.code);
     if (code && vm.evdev.keyboardOpen) { vm.evdev.key(code, down); e.preventDefault(); }
@@ -315,7 +307,7 @@ async function boot() {
   screen.onpointerup = button(false);
   const refit = () => { if (!document.getElementById("linux-workspace").hidden) { fit.fit(); vm.resize(term.cols, term.rows); } };
   addEventListener("resize", refit); window.addEventListener("vios-linux-visible", refit);
-  vm.exited.then(({ kind }) => { prompt = false; document.querySelectorAll("[data-cmd]").forEach(b => b.disabled = true); status.textContent = `Linux đã dừng (${kind}). Khởi động lại để tiếp tục.`; });
+  vm.exited.then(({ kind }) => { drawing=false; prompt = false; document.querySelectorAll("[data-cmd]").forEach(b => b.disabled = true); status.textContent = `Linux đã dừng (${kind}). Khởi động lại để tiếp tục.`; });
   term.focus();
 }
 </script>

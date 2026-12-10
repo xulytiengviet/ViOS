@@ -1,0 +1,46 @@
+{
+  "schema": "vios.hardware/1",
+  "id": "orangepi-zero3-4gb",
+  "reference": true,
+  "soc": "Allwinner H618",
+  "arch": "aarch64",
+  "cpu": {
+    "cores": 4,
+    "isa": "ARMv8-A",
+    "model": "Cortex-A53",
+    "maxMHz": 1500
+  },
+  "ram": {
+    "nominalGB": 4,
+    "type": "LPDDR4",
+    "sharedGPU": true
+  },
+  "gpu": "Mali-G31 MP2",
+  "storage": {
+    "type": "microSD",
+    "recommendedGB": 64
+  },
+  "power": "USB-C 5V/3A",
+  "display": {
+    "connector": "micro HDMI",
+    "recommended": "1080p or 720p"
+  },
+  "runtime": {
+    "os": "Armbian Debian ARM64 XFCE",
+    "browser": "Chromium",
+    "origin": "http://127.0.0.1:8765",
+    "profile": "micro",
+    "guestAutoBoot": false,
+    "webGuestDefaultCPUs": 1,
+    "webGuestMaxCPUs": 2,
+    "webGuestDefaultDisplay": false,
+    "webGuestDefaultGPU": false
+  },
+  "tritABI": "vios.trit/1",
+  "acceptance": {
+    "physical": "pending",
+    "idleRAMMiB": 1024,
+    "coldBootSeconds": 30,
+    "lightAppOpenMs": 1000
+  }
+}

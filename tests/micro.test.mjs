@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';
+const read=p=>fs.readFileSync(p,'utf8'),hw=JSON.parse(read('hardware/orangepi-zero3-4gb.json')),v=JSON.parse(read('version.json')),c=JSON.parse(read('compatibility.json'));
+assert.equal(hw.id,v.referenceHardware);assert.equal(hw.id,c.referenceHardware);assert.equal(hw.ram.nominalGB,4);assert.equal(hw.tritABI,c.trit.abi);assert.equal(hw.runtime.guestAutoBoot,false);
+const h=read('recipes-devtools/unkernel-web/files/index.html'),a=read('recipes-devtools/unkernel-web/files/apps.mjs'),s=read('scripts/install-micro.sh');assert.ok(h.includes('await import("./unkernel/web.mjs")'));assert.ok(!h.includes('from "./unkernel/web.mjs"'));assert.ok(h.includes('if (!micro && params.get("boot")'));assert.ok(a.includes('function calculator'));assert.ok(s.includes('--bind 127.0.0.1'));assert.ok(!s.includes('--no-sandbox'));console.log('Micro contract OK (static checks)');
