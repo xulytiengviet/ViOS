@@ -49,3 +49,6 @@ cc -std=c11 -Wall -Wextra -Werror recipes-core/vios-trit/files/vios-trit.c -o /t
 /tmp/vios-trit selftest
 ```
 Nguồn gốc: meta-unkernel Thomas Roos (MIT), unkernel / Linux (GPL và MIT theo thành phần), xterm.js và các thành phần khác giữ giấy phép. Tài liệu gốc xem docs/UPSTREAM.md. CVNSS4.0 do Kiều Trường Lâm và Trần Tư Bình đồng sáng tác; ViOS không tái cấp phép converter độc quyền.
+
+## vim / Archive Studio
+Ứng dụng số 08 dùng chung lõi [Demand](https://github.com/xulytiengviet/Demand/tree/02766075d84255c3345d45ddae9d7beb033fd51e), ABI vim.web/1. Chọn nhiều file, nén lossless, tải .vimw, mở lại và tải từng file gốc, tìm kiếm UTF-8 không dấu, xác minh SHA-256. Không tải dữ liệu lên mạng. .vimw không mã hóa/chữ ký; không nhầm với VIM1 (.vim) PQC. Chuyển bằng vim_web_bridge.py trên máy có SDK Demand và khóa tin cậy. Không tự động chuyển file cho DeepSeek hay guest Linux; không thay đổi vios.trit/1. Giới hạn 1 MiB/file, 16 MiB tổng. [Định dạng](https://github.com/xulytiengviet/Demand/blob/02766075d84255c3345d45ddae9d7beb033fd51e/docs/VIMWEB1.md). Chromium secure context. Cần kiểm thử thiết bị vật lý.

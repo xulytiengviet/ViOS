@@ -44,5 +44,19 @@
     "dotprod": "not assumed",
     "physicalTernary": false,
     "hostShellFromWeb": false
+  },
+  "memory": {
+    "abi": "vim.web/1",
+    "format": "VIMWEB1",
+    "extension": ".vimw",
+    "security": "integrity-only",
+    "upstream": "https://github.com/xulytiengviet/Demand",
+    "commit": "02766075d84255c3345d45ddae9d7beb033fd51e",
+    "blobs": {
+      "vim-web.mjs": "98d6bdb15d8a4df4ffb58ca9bb0d2540cef5a639",
+      "vim-ui.mjs": "1bec72af774ce4f15b74ca8b24bf0d6b53ad18b2"
+    },
+    "nativeSecureFormat": "VIM1 (.vim), local Python bridge only",
+    "tritABIIndependent": true
   }
 }
