@@ -16,3 +16,15 @@ Web guest boot explicit, default 1 vCPU max 2, display/GPU off, lazy SDK load. E
 Targets only: cold boot <=30 s, idle system RAM <=1 GiB, light app open <=1 s. Measure physical board: HDMI, Wi-Fi, PDF, notes, AI, offline reload, reboot persistence, thermal and sandbox/port binding. Record kernel/Chromium version and latency. No tested .img release.
 
 Expansion: file manager, dictionary/CVNSS4.0 converter (licensed and SHA-256 pinned), CSV viewer, offline search, audio recorder, permissioned GPIO service, TriNet/ViNano and BitNet backend. No generic shell bridge.
+
+## ViStream — Resource Gateway
+
+ViOS launcher opens [ViStream Studio](https://xulytiengviet.github.io/stream/) in Web mode, and http://127.0.0.1:8766/studio/ in local Micro mode. Install the optional service on the ARM64 Linux host:
+
+```sh
+git clone https://github.com/xulytiengviet/stream.git
+cd stream
+bash scripts/install-vios.sh
+```
+
+Separate user service, loopback only; read the token privately from ~/.config/vistream/token and enter it in local Studio. No token in URL or sent to DeepSeek. No shell bridge or new guest dependencies. REST/MCP use v1; Trit ABI and CVNSS4.0 unchanged. Physical ARM64 validation pending. [Integration guide](https://github.com/xulytiengviet/stream/blob/main/docs/VIOS.md).

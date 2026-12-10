@@ -52,3 +52,15 @@ Nguồn gốc: meta-unkernel Thomas Roos (MIT), unkernel / Linux (GPL và MIT th
 
 ## vim / Archive Studio
 Ứng dụng số 08 dùng chung lõi [Demand](https://github.com/xulytiengviet/Demand/tree/02766075d84255c3345d45ddae9d7beb033fd51e), ABI vim.web/1. Chọn nhiều file, nén lossless, tải .vimw, mở lại và tải từng file gốc, tìm kiếm UTF-8 không dấu, xác minh SHA-256. Không tải dữ liệu lên mạng. .vimw không mã hóa/chữ ký; không nhầm với VIM1 (.vim) PQC. Chuyển bằng vim_web_bridge.py trên máy có SDK Demand và khóa tin cậy. Không tự động chuyển file cho DeepSeek hay guest Linux; không thay đổi vios.trit/1. Giới hạn 1 MiB/file, 16 MiB tổng. [Định dạng](https://github.com/xulytiengviet/Demand/blob/02766075d84255c3345d45ddae9d7beb033fd51e/docs/VIMWEB1.md). Chromium secure context. Cần kiểm thử thiết bị vật lý.
+
+## ViStream — Resource Gateway
+
+ViOS launcher opens [ViStream Studio](https://xulytiengviet.github.io/stream/) in Web mode, and http://127.0.0.1:8766/studio/ in local Micro mode. Install the optional service on the ARM64 Linux host:
+
+```sh
+git clone https://github.com/xulytiengviet/stream.git
+cd stream
+bash scripts/install-vios.sh
+```
+
+Separate user service, loopback only; read the token privately from ~/.config/vistream/token and enter it in local Studio. No token in URL or sent to DeepSeek. No shell bridge or new guest dependencies. REST/MCP use v1; Trit ABI and CVNSS4.0 unchanged. Physical ARM64 validation pending. [Integration guide](https://github.com/xulytiengviet/stream/blob/main/docs/VIOS.md).
