@@ -67,3 +67,7 @@ Separate user service, loopback only; read the token privately from ~/.config/vi
 
 ## vim adaptive VIMWEB2
 Shared Demand core pinned at 97b92be76d901b6af797ba19b8bed44d856f7879; compatible with old .vimw. FAST/ BALANCED/ DEEP, B27F records (not B27N), CVNSS lossless inverse check, exact ViOS trit ABI pack5, compressed manifest and explicit actual savings. No reduction guarantee. .vimw remains integrity-only; native PQC bridge in Demand. [VIMWEB2 format](https://github.com/xulytiengviet/Demand/blob/97b92be76d901b6af797ba19b8bed44d856f7879/docs/VIMWEB2.md). No data sent to AI. Converter stays Apache-2.0; see CVNSS-LICENSE.
+
+
+## ViSpeech / BoxSpeech (research)
+Ứng dụng 10 mở [BoxSpeech Studio](https://github.com/xulytiengviet/BoxSpeech/blob/main/VISPEECH.md). ViOS Micro tại 127.0.0.1:8765/?profile=micro mở runtime tùy chọn tại 127.0.0.1:8767. Cài đặt riêng BoxSpeech và trọng số cục bộ; không gửi âm thanh đến DeepSeek. Notepad nhập JSON `vios.speech/1` bằng nút Nhập ViSpeech JSON. Chrome WASM cần build runtime; Pages mô phỏng nếu chưa có runtime. Giữ nguyên giới hạn giấy phép upstream phi thương mại. Không phải ASR tam phân native. ARM64 chưa đo thực tế.
