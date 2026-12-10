@@ -58,5 +58,13 @@
     },
     "nativeSecureFormat": "VIM1 (.vim), local Python bridge only",
     "tritABIIndependent": true
+  },
+  "vistream": {
+    "schema": "vios.stream/1",
+    "repo": "https://github.com/xulytiengviet/stream",
+    "studio": "http://127.0.0.1:8766/studio/",
+    "publicStudio": "https://xulytiengviet.github.io/stream/",
+    "host": "optional Linux user service",
+    "status": "integration source; physical validation pending"
   }
 }
