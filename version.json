@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "edition": "Vietnamese AI Workspace",
+  "linuxImage": "upstream demo",
+  "tritABI": "vios.trit/1",
+  "apps": [
+    "notepad",
+    "pdf",
+    "calendar",
+    "notes",
+    "deepseek",
+    "harness"
+  ],
+  "api": {
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "keyStorage": "memory-only"
+  },
+  "verification": {
+    "yocto": "pending",
+    "browserBoot": "pending",
+    "liveDeepSeek": "requires user key",
+    "bitnetInference": "pending"
+  }
+}
