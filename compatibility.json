@@ -78,7 +78,7 @@
   "vispeech": {
     "schema": "vios.speech/1",
     "repo": "https://github.com/xulytiengviet/BoxSpeech",
-    "commit": "a9a4a356a16ec9c6692f3934274eda808d82998e",
+    "commit": "e383f9e902ba88845a3ec6be2741b7186f65bacf",
     "studio": "http://127.0.0.1:8767/",
     "publicStudio": "https://xulytiengviet.github.io/BoxSpeech/",
     "converter": "5.0.0-audit-safe",
