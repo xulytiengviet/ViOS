@@ -5,12 +5,12 @@ if [ "$(id -u)" = 0 ] || [ "$(uname -m)" != aarch64 ]; then echo "Run as non-roo
 if [ "${ID:-}" != debian ]; then echo "Use Armbian Debian ARM64 XFCE."; exit 1; fi
 root="$(cd "$(dirname "$0")/.." && pwd)"
 src="$root/recipes-devtools/unkernel-web/files"
-for f in index.html apps.mjs app-core.mjs desktop.mjs trit.mjs; do test -s "$src/$f"; done
+for f in index.html apps.mjs app-core.mjs desktop.mjs trit.mjs vim-web.mjs vim-ui.mjs; do test -s "$src/$f"; done
 sudo apt-get update
 sudo apt-get install -y chromium python3 curl fonts-dejavu-core
 app="$HOME/.local/share/vios-micro"
 mkdir -p "$app/www" "$HOME/.config/systemd/user" "$HOME/.config/autostart" "$HOME/.local/bin"
-for f in index.html apps.mjs app-core.mjs desktop.mjs trit.mjs; do install -m 0644 "$src/$f" "$app/www/$f"; done
+for f in index.html apps.mjs app-core.mjs desktop.mjs trit.mjs vim-web.mjs vim-ui.mjs; do install -m 0644 "$src/$f" "$app/www/$f"; done
 install -m 0644 "$root/version.json" "$root/compatibility.json" "$root/hardware/orangepi-zero3-4gb.json" "$app/www/"
 cat > "$HOME/.config/systemd/user/vios-micro.service" <<'EOF'
 [Unit]
