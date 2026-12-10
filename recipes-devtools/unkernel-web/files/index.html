@@ -76,7 +76,7 @@ const status = document.getElementById("status"), form = document.getElementById
 // The header and title name the image (core-image-minimal, unkernel-image-demo, ...).
 document.querySelector("header b").textContent = image.split("/").pop().replace(/-unkernel\.rootfs.*$/, "");
 document.title = "ViOS — Linux trong Chrome";
- document.getElementById("profile").textContent = published.startsWith("vios-image-") ? "Image ViOS Yocto" : "Image Linux upstream / thử nghiệm";
+ document.getElementById("profile").textContent = image.split("/").pop().startsWith("vios-image-") ? "Image ViOS Yocto" : "Image Linux upstream / thử nghiệm";
 
 // Options, preset from the URL: ?cpus=N, ?persist=0, ?reset=1, ?display=WxH|window|0, ?gpu=0,
 // ?wisp=<url> (?net=0: none);
@@ -87,7 +87,7 @@ document.title = "ViOS — Linux trong Chrome";
 form.cpus.value = Number(params.get("cpus")) ||
   (self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 1, 2) : 1);
 form.persist.checked = params.get("persist") !== "0";
-form.reset.checked = false;
+form.elements.namedItem("reset").checked = false;
 if (params.has("display")) form.display.value = params.get("display");
 form.gpu.checked = params.get("gpu") !== "0";
 // The default server is the build's UNKERNEL_WEB_WISP.
@@ -108,20 +108,20 @@ const again = (reset) => {
   const q = new URLSearchParams(params);
   q.set("cpus", form.cpus.value); q.set("persist", form.persist.checked ? "1" : "0");
   q.set("display", form.display.value); q.set("gpu", form.gpu.checked ? "1" : "0");
-  q.set("wisp", form.wisp.value.trim()); q.delete("net");
+  q.delete("wisp"); q.delete("net");
   q.delete("reset"); q.set("boot", "1"); if (reset) sessionStorage.setItem("vios-reset", "1");
   location.search = q;
 };
 form.onsubmit = (e) => {
   e.preventDefault();
-  if (form.reset.checked && !confirm("Xóa dữ liệu Linux đã lưu cho image này?")) return;
+  if (form.elements.namedItem("reset").checked && !confirm("Xóa dữ liệu Linux đã lưu cho image này?")) return;
   form.querySelector("button[type=submit]").disabled = true;
   document.getElementById("rebootBtn").disabled = false;
   boot().catch(error => { status.textContent = "Boot lỗi: " + error.message; document.querySelectorAll("[data-cmd]").forEach(b => b.disabled = true); });
 };
 document.getElementById("rebootBtn").onclick = () => again(false);
 document.getElementById("resetBtn").onclick = () => { if (confirm("Xóa disk Linux của image này?")) again(true); };
-if (params.get("boot") === "1") { if (sessionStorage.getItem("vios-reset") === "1") { sessionStorage.removeItem("vios-reset"); form.reset.checked = true; } form.requestSubmit(); }
+if (params.get("boot") === "1") { if (sessionStorage.getItem("vios-reset") === "1") { sessionStorage.removeItem("vios-reset"); form.elements.namedItem("reset").checked = true; } form.requestSubmit(); }
 
 // errno for the File System Access API's DOMExceptions (others: EIO).
 const ERRNO = { NotFoundError: "ENOENT", TypeMismatchError: "ENOTDIR", InvalidModificationError: "ENOTEMPTY",
@@ -227,6 +227,7 @@ async function boot() {
   // it. One tab owns it (a Web Lock held while the page lives); other tabs run
   // on a memory copy.
   const url = new URL(image, location.href).href;
+  if (new URL(url).origin !== location.origin) throw new Error("Image phải cùng origin.");
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(location.pathname + url)));
   const name = "vios-" + [...hash.slice(0, 6)].map((b) => b.toString(16).padStart(2, "0")).join("");
   const persist = form.persist.checked &&
@@ -237,8 +238,8 @@ async function boot() {
     // The SDK keeps a disk in the database "kwdisk:<name>-v1" (dataDiskStore()).
 
 
-    if (form.reset.checked) await resetDataDisk({ name });
-    form.reset.checked = false;  // Reboot keeps the disk
+    if (form.elements.namedItem("reset").checked) await resetDataDisk({ name });
+    form.elements.namedItem("reset").checked = false;  // Reboot keeps the disk
     // Without it the browser may drop the disk when storage runs low.
     await navigator.storage?.persist?.();
   }
@@ -273,7 +274,7 @@ async function boot() {
     onOutput: (bytes) => {
       term.write(bytes);
       tail = (tail + dec.decode(bytes, {stream:true})).slice(-256);
-      if (!prompt && /(?:^|[\\r\\n])[^\\r\\n]*[$#] $/.test(tail)) {
+      if (!prompt && /(?:^|[\r\n])[^\r\n]*[$#] $/.test(tail)) {
         prompt = true;
         status.textContent = `Booted to a shell in ${((performance.now() - t0) / 1000).toFixed(1)} s.`;
         // Show where the user space comes from: Yocto (the kernel is unkernel's).
@@ -285,7 +286,7 @@ async function boot() {
     (persist ? ", changes kept in this browser" : ", changes in memory only") +
     (folder ? `, ${folder.name} at ${form.mnt.value}` : "") + "...";
   term.onData((d) => vm.write(d));
-  window.addEventListener("vios-command", e => { if (prompt && typeof e.detail === "string") { vm.write(e.detail + "\\n"); term.focus(); } });
+  window.addEventListener("vios-command", e => { if (prompt && typeof e.detail === "string") { vm.write(e.detail + "\n"); term.focus(); } });
   const draw = () => {
     // A GL client's scanout (virtio-gpu) comes from the renderer's texture and
     // shows the canvas at its size; else /dev/fb0's pixels.
