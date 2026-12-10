@@ -1,12 +1,23 @@
-# ViOS v0.1 — Linux in Chrome
+# ViOS v1.0 — Vietnamese AI Workspace
 
 Vietnamese Native AI Operating System · Long Ngo · MIT (new code).
 [Mở ViOS](https://xulytiengviet.github.io/ViOS/) · [Nguồn upstream](https://github.com/thomas-roos/meta-unkernel).
 
 ## Phase 1
-Boot Linux thật (kernel Wasm, ARM64 user space JIT), xterm terminal, processes, filesystem, IndexedDB, optional display and read-only host directory. UI có các nút shell thật và Trit Lab thực thi JS; các ứng dụng AI chưa có backend được khóa. Bản Pages ban đầu dùng image Linux upstream đã build (GZDoom demo, pin 1e6b5435a12c45d6c6b31e75e7fefe1a8294b56d), không phải image ViOS tự build. Không có model AI đi kèm. Chrome tương thích JSPI; SMP cần cross-origin isolation.
+Boot Linux thật (kernel Wasm, ARM64 user space JIT), xterm terminal, processes, filesystem, IndexedDB, optional display and read-only host directory. UI có shell thật, Trit Lab và các ứng dụng browser cục bộ. DeepSeek dùng API trực tiếp do người dùng cấu hình. Bản Pages ban đầu dùng image Linux upstream đã build (GZDoom demo, pin 1e6b5435a12c45d6c6b31e75e7fefe1a8294b56d), không phải image ViOS tự build. Không có model AI đi kèm. Chrome tương thích JSPI; SMP cần cross-origin isolation.
 
 Mở trang, Boot Linux, đăng nhập user theo prompt nếu cần, thử uname -a, pwd, ls, free -m, df -h, ps. Thử tạo file bằng echo hello > ~/hello.txt, reboot và cat ~/hello.txt. Chọn thư mục host trước boot; mặc định chỉ đọc, Wisp tắt. Disk lưu theo URL image; trình duyệt có thể xóa dữ liệu. Không dùng dữ liệu nhạy cảm: upstream demo có passwordless sudo và root rỗng. Đây là sandbox phát triển.
+
+## Desktop v1.0
+- Notepad: mở TXT/MD/CSV/JSON UTF-8, tự lưu cục bộ, tải xuống, chuyển đoạn chọn sang AI để người dùng gửi.
+- PDF Reader: chọn file cục bộ và mở bằng trình xem PDF Chrome (khung hoặc tab mới); không upload, chưa OCR/trích xuất AI.
+- Lịch: lịch tháng, ngày hiện tại, sự kiện cục bộ, xuất JSON; không đồng bộ Google Calendar hay nhắc nền.
+- Sticky Notes: nhiều ghi chú, tự lưu, xóa có xác nhận, xuất JSON.
+- DeepSeek: API chính thức https://api.deepseek.com/chat/completions, deepseek-flash / deepseek-v4-pro; chat, hủy yêu cầu, xuất JSON, cấu hình model. Key chỉ trong RAM tab, không lưu key. API có thể tính phí; kết nối phụ thuộc CORS/mạng/key. Demo chính thức https://cdn.deepseek.com/chat-demo mở tab riêng. 
+- Harness: function calling tối đa 3 vòng; allowlist read_notepad, replace_notepad, create_note, get_local_date. Mỗi công cụ cần xác nhận; không shell, không truy cập file host, không truyền key cho model. Dữ liệu tool được duyệt đi tới DeepSeek. Chat dùng non-streaming và thinking disabled. 
+- Các ứng dụng browser dùng localStorage riêng, không cần boot Linux; dữ liệu không nằm trong guest disk. Không bảo đảm cache ngoại tuyến sau reload; xuất bản sao để phòng mất dữ liệu.
+- Phiên bản 1.0 là mốc tính năng desktop; image ViOS Nano tự build, boot E2E và inference TriNet/BitNet vẫn cần nghiệm thu. Demo upstream có root rỗng và sudo không mật khẩu; không dùng cho dữ liệu nhạy cảm.
+- Kiểm thử: node tests/apps.test.mjs (mock API, không gọi mạng). CI kiểm tra JS/C reference.
 
 ## Build image Yocto ViOS
 Theo [hướng dẫn upstream](https://github.com/thomas-roos/meta-unkernel/blob/530341516fce875fa35b9dd7444c426f518e2d5b/README.md), dùng bitbake-setup.conf.json trong checkout ViOS, chọn unkernel machine/unkernel. Trên Linux build host:
