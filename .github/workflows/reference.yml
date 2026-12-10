@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/trit.test.mjs
+      - run: node tests/apps.test.mjs
+      - run: node --check recipes-devtools/unkernel-web/files/apps.mjs
       - run: |
           cc -std=c11 -Wall -Wextra -Werror recipes-core/vios-trit/files/vios-trit.c -o /tmp/vios-trit
           /tmp/vios-trit selftest
