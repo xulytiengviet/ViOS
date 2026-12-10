@@ -1,0 +1,30 @@
+name: ViOS reference tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/trit.test.mjs
+      - run: |
+          cc -std=c11 -Wall -Wextra -Werror recipes-core/vios-trit/files/vios-trit.c -o /tmp/vios-trit
+          /tmp/vios-trit selftest
+      - run: |
+          node --check recipes-devtools/unkernel-web/files/desktop.mjs
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('recipes-devtools/unkernel-web/files/index.html').read_text()
+          script=re.search(r'<script type="module">([\s\S]*?)</script>',s).group(1)
+          Path('/tmp/vios-boot.mjs').write_text(script)
+          PY
+          node --check /tmp/vios-boot.mjs
