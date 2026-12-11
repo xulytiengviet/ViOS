@@ -32,6 +32,8 @@ SRC_URI = "\
     file://cvnss-core.mjs \
     file://CVNSS-LICENSE \
     file://vim-web.mjs \
+    file://prompt-core.mjs \
+    file://prompt-ui.mjs \
     file://vim-ui.mjs \
     file://apps.mjs \
     file://desktop.mjs \
@@ -69,7 +71,7 @@ do_deploy() {
 	install -m 0644 ${S}/xterm/package/lib/xterm.js ${S}/xterm/package/css/xterm.css \
 		${S}/xterm-fit/package/lib/addon-fit.js $d/xterm/
 	install -m 0644 ${S}/coi/package/coi-serviceworker.min.js $d/
-	install -m 0644 ${S}/trit.mjs ${S}/desktop.mjs ${S}/app-core.mjs ${S}/apps.mjs ${S}/vim-web.mjs ${S}/vim-ui.mjs ${S}/vim-codec.mjs ${S}/cvnss-core.mjs ${S}/CVNSS-LICENSE $d/
+	install -m 0644 ${S}/trit.mjs ${S}/desktop.mjs ${S}/app-core.mjs ${S}/apps.mjs ${S}/vim-web.mjs ${S}/vim-ui.mjs ${S}/prompt-core.mjs ${S}/prompt-ui.mjs ${S}/vim-codec.mjs ${S}/cvnss-core.mjs ${S}/CVNSS-LICENSE $d/
 	sed 's|@UNKERNEL_WEB_WISP@|${UNKERNEL_WEB_WISP}|' ${S}/index.html > $d/index.html
 	if [ -n "${UNKERNEL_WEB_KERNEL}" ]; then
 		install -m 0644 ${DEPLOY_DIR_IMAGE}/unkernel-kernel/unkernel.wasm $d/unkernel/unkernel.wasm

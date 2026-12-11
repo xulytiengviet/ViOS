@@ -1,19 +1,20 @@
 // SPDX-License-Identifier: MIT
 import {API,MODELS,localDate,monthDays,completion,runHarness} from './app-core.mjs';
 import {mountVim} from './vim-ui.mjs';
+import {mountPrompt} from './prompt-ui.mjs';
 const $=s=>document.querySelector(s), app=$('#application'), body=$('#app-body'), status=$('#app-status'), linux=$('#linux-workspace');
 const prefix='vios.workspace/1/';let storageOK=true;
 function load(k,f){try{const v=localStorage.getItem(prefix+k);return v===null?f:JSON.parse(v)}catch{storageOK=false;return f}}
 function save(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch{storageOK=false;status.textContent='Không lưu được dữ liệu trình duyệt. Hãy xuất bản sao.';return false}}
 let doc=load('doc',{name:'Untitled.txt',text:''}),notes=load('notes',[]),events=load('events',{}),settings=load('settings',{model:MODELS[0],harness:false}),key='',active='',pdfUrl='',pdfName='',history=[],pending=null,chatDraft='',selected=localDate(),month=new Date();
 if(!doc||typeof doc.text!=='string'||typeof doc.name!=='string')doc={name:'Untitled.txt',text:''};if(!Array.isArray(notes))notes=[];if(!events||typeof events!=='object'||Array.isArray(events))events={};if(!settings||!MODELS.includes(settings.model))settings={model:MODELS[0],harness:false};
-const titles={vim:'vim / Archive Studio',calculator:'Máy tính',notepad:'Notepad',pdf:'PDF Reader',calendar:'Lịch cá nhân',notes:'Sticky Notes',chat:'DeepSeek AI / Harness',config:'Cài đặt AI'};
+const titles={prompt:'AI Agent / Prompt Reader',vim:'vim / Archive Studio',calculator:'Máy tính',notepad:'Notepad',pdf:'PDF Reader',calendar:'Lịch cá nhân',notes:'Sticky Notes',chat:'DeepSeek AI / Harness',config:'Cài đặt AI'};
 function say(t){status.textContent=t}
 function el(tag,text,attrs={}){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n}
 function button(label,fn){const b=el('button',label,{type:'button'});b.onclick=fn;return b}
 function toolbar(){const n=el('div',undefined,{class:'toolbar'});body.append(n);return n}
 function download(name,text,type='text/plain;charset=utf-8'){const u=URL.createObjectURL(new Blob([text],{type}));const a=el('a',undefined,{href:u,download:name});a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
-function show(name){active=name;app.hidden=false;linux.hidden=true;$('#app-title').textContent=titles[name];document.querySelectorAll('[data-app]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.app===name)));body.replaceChildren();say(storageOK?'':'Lưu trữ trình duyệt không khả dụng.');({vim:()=>mountVim(body),notepad,pdf,calendar,notesView,chat,config,calculator})[name==='notes'?'notesView':name]()}
+function show(name){active=name;app.hidden=false;linux.hidden=true;$('#app-title').textContent=titles[name];document.querySelectorAll('[data-app]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.app===name)));body.replaceChildren();say(storageOK?'':'Lưu trữ trình duyệt không khả dụng.');({prompt:()=>mountPrompt(body,text=>{if(pending)return say('Dừng yêu cầu AI trước');if(chatDraft&&!confirm('Thay bản nháp chat hiện tại?'))return;chatDraft=text;show('chat');say('Đã nạp prompt vào bản nháp. Kiểm tra và bấm Gửi khi sẵn sàng.')}),vim:()=>mountVim(body),notepad,pdf,calendar,notesView,chat,config,calculator})[name==='notes'?'notesView':name]()}
 function back(){active='';app.hidden=true;linux.hidden=false;document.querySelectorAll('[data-app]').forEach(b=>b.removeAttribute('aria-current'));requestAnimationFrame(()=>window.dispatchEvent(new Event('vios-linux-visible')))}
 $('#app-close').onclick=back;document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',back,{capture:true}));document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>show(b.dataset.app));
 function clock(){$('#app-clock').textContent=new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})}clock();setInterval(clock,15000);
