@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ViOS firmware development manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "channel",
+    "version",
+    "profile",
+    "app",
+    "chip",
+    "board",
+    "flashBytes",
+    "tritAbi",
+    "parts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vios.firmware/1"
+    },
+    "channel": {
+      "const": "development"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "profile": {
+      "enum": [
+        "visensor-c3",
+        "vitrit-s3"
+      ]
+    },
+    "app": {
+      "enum": [
+        "visensor",
+        "vitrit"
+      ]
+    },
+    "chip": {
+      "enum": [
+        "ESP32-C3",
+        "ESP32-S3"
+      ]
+    },
+    "board": {
+      "enum": [
+        "esp32-c3-devkitm-1",
+        "esp32-s3-devkitc-1"
+      ]
+    },
+    "flashBytes": {
+      "enum": [
+        4194304,
+        8388608
+      ]
+    },
+    "tritAbi": {
+      "const": "vios.trit/1"
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "offset",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "name": {
+            "enum": [
+              "bootloader.bin",
+              "partitions.bin",
+              "boot_app0.bin",
+              "firmware.bin"
+            ]
+          },
+          "offset": {
+            "enum": [
+              0,
+              32768,
+              57344,
+              65536
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

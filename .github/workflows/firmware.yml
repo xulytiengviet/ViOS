@@ -1,0 +1,36 @@
+name: ViOS firmware development
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'firmware/**'
+      - '.github/workflows/firmware.yml'
+  pull_request:
+    paths:
+      - 'firmware/**'
+      - '.github/workflows/firmware.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        profile: [visensor-c3, vitrit-s3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node firmware/web/test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install platformio==6.1.18
+      - run: pio run -d firmware -e ${{ matrix.profile }}
+      - run: python firmware/pack.py ${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vios-${{ matrix.profile }}-dev
+          path: firmware/dist/${{ matrix.profile }}/
+          if-no-files-found: error

@@ -1,0 +1,146 @@
+{
+  "schema": "vios.firmware.catalog/1",
+  "version": "0.1.0",
+  "apps": [
+    {
+      "id": "visensor",
+      "name": "ViSensor",
+      "chip": "C3",
+      "description": "Đọc uptime, heap, RSSI/AP và trạng thái thiết bị",
+      "status": "prototype"
+    },
+    {
+      "id": "vitrit",
+      "name": "ViTrit",
+      "chip": "S3",
+      "description": "Tự kiểm tra balanced trit / Base27 vios.trit/1",
+      "status": "prototype"
+    },
+    {
+      "id": "viprint",
+      "name": "ViPrint",
+      "chip": "S3",
+      "description": "USB Host, RAW TCP; IPP/USB-IP sau",
+      "status": "planned"
+    },
+    {
+      "id": "vienergy",
+      "name": "ViEnergy",
+      "chip": "C3",
+      "description": "Công tơ cách ly, Modbus read-only",
+      "status": "planned"
+    },
+    {
+      "id": "vibattery",
+      "name": "ViBattery",
+      "chip": "C3",
+      "description": "BMS BLE read-only",
+      "status": "planned"
+    },
+    {
+      "id": "visolar",
+      "name": "ViSolar",
+      "chip": "C3",
+      "description": "Biến tần, telemetry",
+      "status": "planned"
+    },
+    {
+      "id": "vispeech",
+      "name": "ViSpeech",
+      "chip": "S3",
+      "description": "Lệnh giọng nói giới hạn",
+      "status": "planned"
+    },
+    {
+      "id": "vivoice",
+      "name": "ViVoice",
+      "chip": "S3",
+      "description": "Thu và truyền âm thanh có đồng ý",
+      "status": "planned"
+    },
+    {
+      "id": "vitinyai",
+      "name": "ViTinyAI",
+      "chip": "S3",
+      "description": "TinyML tiếng Việt",
+      "status": "planned"
+    },
+    {
+      "id": "vib27",
+      "name": "ViB27",
+      "chip": "C3/S3",
+      "description": "Codec Base27",
+      "status": "planned"
+    },
+    {
+      "id": "vigateway",
+      "name": "ViGateway",
+      "chip": "S3",
+      "description": "Gateway MQTT/HTTP",
+      "status": "planned"
+    },
+    {
+      "id": "vidisplay",
+      "name": "ViDisplay",
+      "chip": "S3",
+      "description": "Bảng thông tin",
+      "status": "planned"
+    },
+    {
+      "id": "viqr",
+      "name": "ViQR",
+      "chip": "S3",
+      "description": "QR ngoại vi",
+      "status": "planned"
+    },
+    {
+      "id": "virfid",
+      "name": "ViRFID",
+      "chip": "C3/S3",
+      "description": "RFID/NFC",
+      "status": "planned"
+    },
+    {
+      "id": "virobot",
+      "name": "ViRobot",
+      "chip": "S3",
+      "description": "Robot có interlock",
+      "status": "planned"
+    },
+    {
+      "id": "vihome",
+      "name": "ViHome",
+      "chip": "C3",
+      "description": "Nhà thông minh",
+      "status": "planned"
+    },
+    {
+      "id": "vifarm",
+      "name": "ViFarm",
+      "chip": "C3",
+      "description": "Nông nghiệp",
+      "status": "planned"
+    },
+    {
+      "id": "vibuild",
+      "name": "ViBuild",
+      "chip": "C3",
+      "description": "Giám sát công trình",
+      "status": "planned"
+    },
+    {
+      "id": "viagent",
+      "name": "ViAgent",
+      "chip": "S3",
+      "description": "Intent gateway có allowlist",
+      "status": "planned"
+    },
+    {
+      "id": "viflash",
+      "name": "ViFlash",
+      "chip": "Web",
+      "description": "Nạp firmware từ Chrome",
+      "status": "prototype"
+    }
+  ]
+}

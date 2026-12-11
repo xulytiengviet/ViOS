@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {webcrypto} from "node:crypto";
+import {validate,verifiedParts,chipMatches,profiles} from "./core.mjs";
+const bytes=new Uint8Array([1,2,3]);
+const sha=Buffer.from(await webcrypto.subtle.digest("SHA-256",bytes)).toString("hex");
+const m={schema:"vios.firmware/1",channel:"development",version:"0.1.0",profile:"visensor-c3",...profiles["visensor-c3"],tritAbi:"vios.trit/1",parts:["bootloader.bin","partitions.bin","boot_app0.bin","firmware.bin"].map((name,i)=>({name,offset:[0,32768,57344,65536][i],bytes:3,sha256:sha}))};
+const files=m.parts.map(p=>({name:p.name,size:3,arrayBuffer:async()=>bytes.buffer}));
+assert.equal(validate(m).chip,"ESP32-C3");assert.equal((await verifiedParts(m,files,webcrypto)).length,4);
+assert.throws(()=>validate({...m,chip:"ESP32-S3"}));
+assert.throws(()=>validate({...m,parts:m.parts.map((p,i)=>i===0?{...p,offset:4096}:p)}));
+await assert.rejects(verifiedParts(m,files.slice(1),webcrypto));
+await assert.rejects(verifiedParts(m,[...files.slice(0,3),{...files[3],arrayBuffer:async()=>new Uint8Array([1,2,4]).buffer}],webcrypto));
+assert(chipMatches("ESP32-C3 (QFN32)","ESP32-C3"));assert(!chipMatches("ESP32-S3","ESP32-C3"));console.log("firmware manifest tests passed");

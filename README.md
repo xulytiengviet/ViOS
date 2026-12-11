@@ -71,3 +71,7 @@ Shared Demand core pinned at 97b92be76d901b6af797ba19b8bed44d856f7879; compatibl
 
 ## ViSpeech / BoxSpeech (research)
 Ứng dụng 10 mở [BoxSpeech Studio](https://github.com/xulytiengviet/BoxSpeech/blob/main/VISPEECH.md). ViOS Micro tại 127.0.0.1:8765/?profile=micro mở runtime tùy chọn tại 127.0.0.1:8767. Cài đặt riêng BoxSpeech và trọng số cục bộ; không gửi âm thanh đến DeepSeek. Notepad nhập JSON `vios.speech/1` bằng nút Nhập ViSpeech JSON. Chrome WASM cần build runtime; Pages mô phỏng nếu chưa có runtime. Giữ nguyên giới hạn giấy phép upstream phi thương mại. Không phải ASR tam phân native. ARM64 chưa đo thực tế.
+
+## ViOS Firmware Hub (development 0.1.0)
+
+[App Store / ViFlash](https://xulytiengviet.github.io/ViOS/firmware/) · [SOP và firmware source](firmware/README.md). ViOS Nano (C3) / Edge (S3), catalog 20 module, two reference source builds, local SHA-256 package validation and experimental Web Serial flashing. No production binary, signed release, OTA or hardware acceptance claimed. Existing desktop and ABI unchanged.
