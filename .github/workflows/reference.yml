@@ -18,6 +18,9 @@ jobs:
       - run: node tests/apps.test.mjs
       - run: node tests/vim-web.test.mjs
       - run: node tests/vim-codec.test.mjs
+      - run: node tests/prompt.test.mjs
+      - run: node --check recipes-devtools/unkernel-web/files/prompt-ui.mjs
+      - run: python3 -m py_compile scripts/read-vim-prompt.py
       - run: node --check recipes-devtools/unkernel-web/files/vim-ui.mjs
       - run: node --check recipes-devtools/unkernel-web/files/apps.mjs
       - run: |

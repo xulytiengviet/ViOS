@@ -71,3 +71,6 @@ Shared Demand core pinned at 97b92be76d901b6af797ba19b8bed44d856f7879; compatibl
 
 ## ViSpeech / BoxSpeech (research)
 Ứng dụng 10 mở [BoxSpeech Studio](https://github.com/xulytiengviet/BoxSpeech/blob/main/VISPEECH.md). ViOS Micro tại 127.0.0.1:8765/?profile=micro mở runtime tùy chọn tại 127.0.0.1:8767. Cài đặt riêng BoxSpeech và trọng số cục bộ; không gửi âm thanh đến DeepSeek. Notepad nhập JSON `vios.speech/1` bằng nút Nhập ViSpeech JSON. Chrome WASM cần build runtime; Pages mô phỏng nếu chưa có runtime. Giữ nguyên giới hạn giấy phép upstream phi thương mại. Không phải ASR tam phân native. ARM64 chưa đo thực tế.
+
+## AI Agent Prompt Reader (1.2.0)
+Menu 09: đọc Quốc ngữ, CVNSS4.0, Base27, Trit và tài liệu trong `.vimw`; VIM1 `.vim` bảo mật dùng Demand native CLI. Xuất `vios.prompt/1` giữ ngoại lệ nguyên văn; chuyển vào bản nháp DeepSeek bằng thao tác rõ ràng. Xem [đặc tả và SOP](docs/PROMPT.md).

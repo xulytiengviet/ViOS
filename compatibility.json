@@ -88,5 +88,21 @@
     "codeLicense": "PolyForm Noncommercial 1.0.0",
     "weightsLicense": "CC BY-NC 4.0",
     "status": "research integration; runtime/model installation and physical verification required"
+  },
+  "prompt": {
+    "schema": "vios.prompt/1",
+    "encodings": [
+      "cqn",
+      "cvss",
+      "base27",
+      "trit"
+    ],
+    "alphabet": "abcdefghijklmnopqrstuvwxyz ",
+    "tritAbi": "vios.trit/1",
+    "cvnssSha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+    "webArchive": "VIMWEB1/2",
+    "secureArchive": "VIM1 via Demand native verified read",
+    "maxPromptChars": 20000,
+    "autoSend": false
   }
 }
